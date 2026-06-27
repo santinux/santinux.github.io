@@ -9,18 +9,43 @@ document.addEventListener('DOMContentLoaded', async () => {
     app.appendChild(Footer());
 });
 
-// Event delegation global
+/**
+ * Mapa de acciones
+ */
+const actions = {
+    'toggle-menu': (actionElement) => {
+        const header = actionElement.closest('header');
+        if (header) {
+            const nav = header.querySelector('nav');
+            const hamburger = header.querySelector('.hamburger');
+            nav.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+    },
+    'close-menu': () => {
+        const nav = document.querySelector('header nav');
+        const hamburger = document.querySelector('header .hamburger');
+        nav.classList.remove('active');
+        hamburger.classList.remove('active');
+    },
+    'toggle-theme': (actionElement) => {}
+};
+
+/**
+ * Event listener global
+ */
 document.addEventListener('click', (event) => {
-    // Hacer un switch acá
-    if (event.target.closest('[data-action="toggle-menu"]')) {
-        const header = document.querySelector('header');
-        const nav = header.querySelector('nav');
-        const hamburger = header.querySelector('.hamburger');
-        
-        nav.classList.toggle('active');
-        hamburger.classList.toggle('active');
+    const actionElement = event.target.closest('[data-action]');
+    if (actionElement) {
+        const handler = actions[actionElement.dataset.action];
+        if (handler) handler(actionElement, event);
     }
-    if (event.target.matches('[data-action="toggle-theme"]')) {
-        //toggleTheme();
+
+    // Cerrar menú si el click fue fuera del header
+    if (!event.target.closest('header')) {
+        const nav = document.querySelector('header nav');
+        if (nav?.classList.contains('active')) {
+            actions['close-menu']();
+        }
     }
 });

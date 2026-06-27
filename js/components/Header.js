@@ -1,8 +1,8 @@
 export const Header = () => {
     const header = document.createElement('header');
     header.innerHTML = `
-        <h1><a href="/">SANTINUX</a></h1>
-        <button class="hamburger" aria-label="Menu" data-action="toggle-menu">
+        <h1><a href="">Home</a></h1>
+        <button class="hamburger" aria-label="Menu" aria-expanded="false" data-action="toggle-menu">
             <span></span>
             <span></span>
             <span></span>
@@ -11,8 +11,9 @@ export const Header = () => {
             <ul>
                 <li><a href="">Artículos</a></li>
                 <li><a href="">Guías</a></li>
-                <li><a href="">Portafolio</a></li>
-                <li><a href="">Contacto</a></li>
+                <li><a href="">Proyectos</a></li>
+                <li><a href="">Notas</a></li>
+                <li><a href="">Perfil</a></li>
             </ul>
         </nav>
         <p class="theme-toggle">Tema</p>
