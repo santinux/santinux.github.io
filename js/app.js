@@ -28,6 +28,12 @@ const actions = {
         nav.classList.remove('active');
         hamburger.classList.remove('active');
     },
+    'load-page': async (actionElement) => {
+        const page = actionElement.dataset.page;
+        const res = await fetch(`/pages/${page}.html`);
+        const main = document.querySelector('main');
+        main.innerHTML = res.ok ? await res.text() : '<p>Página no encontrada.</p>';
+    },
     'toggle-theme': (actionElement) => {}
 };
 
