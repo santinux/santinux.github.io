@@ -4,20 +4,20 @@ import { getCollection, render } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 
 export const getStaticPaths = (async () => {
-    const posts = await getCollection('posts');
-    return posts.map((post:any) => ({
-        params: { id: post.id },
-        props: { post },
+    const notes = await getCollection('notes');
+    return notes.map((note) => ({
+        params: { id: note.id },
+        props: { note },
     }));
 }) satisfies GetStaticPaths
 
-const { post } = Astro.props;
-const { data } = post;
-const { Content } = await render(post);
+const { note } = Astro.props;
+const { data } = note;
+const { Content } = await render(note);
 ---
 
 <Layout title={data.title}>
-    <div class="post-container">
+    <div class="note-container">
         <article>
             <h1>{data.title}</h1>
             <p>Por: {data.author}</p>
@@ -28,7 +28,7 @@ const { Content } = await render(post);
 </Layout>
 
 <style>
-    .post-container {
+    .note-container {
         display: flex;
         flex-direction: column;
         align-items: center;

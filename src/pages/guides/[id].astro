@@ -1,3 +1,43 @@
 ---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
 
+export const getStaticPaths = (async () => {
+    const guides = await getCollection('guides');
+    return guides.map((guide) => ({
+        params: { id: guide.id },
+        props: { guide },
+    }));
+}) satisfies GetStaticPaths
+
+const { guide } = Astro.props;
+const { data } = guide;
+const { Content } = await render(guide);
 ---
+
+<Layout title={data.title}>
+    <div class="guide-container">
+        <article>
+            <p>
+                {data.author}, {data.publicationDate.toLocaleDateString('es-AR', {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric',
+                })}
+            </p>
+            <Content />
+        </article>
+    </div>
+</Layout>
+
+<style>
+    .guide-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+    }
+</style>

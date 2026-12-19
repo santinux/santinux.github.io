@@ -36,8 +36,8 @@ const guides = defineCollection({
     })
 });
 
-const posts = defineCollection({
-    loader: glob({ base: './src/content/posts', pattern: '**/*.{md,mdx}' }),
+const notes = defineCollection({
+    loader: glob({ base: './src/content/notes', pattern: '**/*.{md,mdx}' }),
     schema: z.object({
         title: z.string(),
         author: z.string(),
@@ -53,4 +53,21 @@ const posts = defineCollection({
     })
 });
 
-export const collections = { articles, guides, posts };
+const projects = defineCollection({
+    loader: glob({ base: './src/content/projects', pattern: '**/*.{md,mdx}' }),
+    schema: z.object({
+        title: z.string(),
+        author: z.string(),
+        description: z.string(),
+        publicationDate: z.date(),
+        updatedDate: z.date().optional(),
+        readTime: z.string(),
+        tags: z.array(z.string()).optional(),
+        image: z.object({
+            url: z.string(),
+            alt: z.string()
+        }).optional(),
+    })
+});
+
+export const collections = { articles, guides, notes, projects };
