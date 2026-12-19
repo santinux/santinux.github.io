@@ -1,18 +1,17 @@
 {
-  "name": "santinux.github.io",
-  "version": "1.0.0",
-  "description": "Página principal de mi sitio web personal.",
-  "main": "index.html",
-  "scripts": {
-    "dev": "http-server -p 3000 -c-1",
-    "dev:open": "http-server -p 3000 -c-1 -o",
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "name": "santinux.github.io-astro",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
   },
-  "keywords": [],
-  "author": "santinux",
-  "license": "GPL-2.0-only",
-  "packageManager": "pnpm@11.3.0+sha512.2c403d6594527287672b1f7056343a1f7c3634036a67ffabfcc2b3d7595d843768f8787148d1b57cf7956c90606bbd192857c363af19e96d2d0ec9ec5741d215",
-  "devDependencies": {
-    "http-server": "^14.1.1"
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
   }
 }

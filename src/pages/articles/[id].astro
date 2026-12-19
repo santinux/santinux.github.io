@@ -1,0 +1,43 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths = (async () => {
+    const articles = await getCollection('articles');
+    return articles.map((article:any) => ({
+        params: { id: article.id },
+        props: { article },
+    }));
+}) satisfies GetStaticPaths
+
+const { article } = Astro.props;
+const { data } = article;
+const { Content } = await render(article);
+---
+
+<Layout title={data.title}>
+    <div class="article-container">
+        <article>
+            <p>
+                {data.author}, {data.publicationDate.toLocaleDateString('es-AR', {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric',
+                })}
+            </p>
+            <Content />
+        </article>
+    </div>
+</Layout>
+
+<style>
+    .article-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+    }
+</style>

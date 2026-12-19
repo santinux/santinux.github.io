@@ -1,0 +1,130 @@
+---
+interface Props {
+    title: string;
+    author: string;
+    description: string;
+    publicationDate: Date;
+    updatedDate?: Date;
+    readTime: string;
+    tags?: string[];
+    image?: {
+        url: string;
+        alt: string;
+    };
+    href: string;
+}
+const {
+    title,
+    author,
+    description,
+    publicationDate,
+    updatedDate,
+    readTime,
+    tags,
+    image,
+    href } = Astro.props;
+
+const mainTag = tags?.[0]?.toUpperCase() ?? "MISC";
+---
+
+<article>
+    <div class="image-content">
+        <img src={image ? image.url : 'src/assets/images/icons/file.svg'}
+             alt={image ? image.alt : 'Logo de archivo'} />
+    </div>
+    <div class="card-content">
+        <header>
+            <span>{mainTag}</span>
+            <p>
+                {publicationDate.getDate()}
+                /{publicationDate.getMonth() + 1}
+                /{publicationDate.getFullYear()}
+            </p>
+        </header>
+        <h3>
+            <a href={href} aria-label={title}>{title}</a>
+        </h3>
+        <p>{description}</p>
+        <footer>
+            <p>Por {author}</p>
+            <span>{readTime}</span>
+        </footer>
+    </div>
+</article>
+
+<style>
+    article {
+        display: flex;
+        flex-direction: row;
+        padding: 0;
+        border-radius: 1.5rem;
+        corner-shape: squircle;
+        gap: 0;
+        font-size: 1rem;
+        font-family: "Computer Modern Sans", sans-serif;
+        color: #FFFFFF;
+        background-color: #343741;
+        width: 100%;
+        max-width: 620px;
+
+        .image-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 190px;
+            img {
+                width: 86px;
+                padding-left: 1rem;
+            }
+        }
+        .card-content {
+            padding: 1rem;
+            header {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem;
+                span {
+                    margin: 0;
+                    padding: 0.25rem 0.6rem;
+                    background-color: #E30520;
+                    border-radius: 1rem;
+                    font-size: 0.75rem;
+                }
+                p {
+                    margin: 0;
+                }
+            }
+            h3 {
+                padding: 0;
+                border-block: none;
+                a {
+                    padding: 0;
+                    text-decoration: none;
+                    color: #FFFFFF;
+                }
+            }
+            p {
+                margin-top: 0;
+            }
+            footer {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+
+                p {
+                    margin: 0;
+                    font-family: "Computer Modern Serif", serif;
+                }
+                span {
+                    padding: 0.25rem 0.6rem;
+                    background-color: #E30520;
+                    border-radius: 1rem;
+                    font-size: 0.75rem;
+                }
+            }
+        }
+    }
+</style>

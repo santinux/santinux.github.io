@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import PostCard from '../components/PostCard.astro';
+const articles = await getCollection('articles');
+---
+
+<h1>Artículos</h1>
+<div class="articles-container">
+    <ul>
+        {articles.map((article) => {
+            const { data } = article;
+            return (
+                    <li>
+                        <PostCard title={data.title}
+                                  author={data.author}
+                                  description={data.description}
+                                  publicationDate={data.publicationDate}
+                                  readTime={data.readTime}
+                                  tags={data.tags}
+                                  href={`/articles/${article.id}`}
+                                  image={data.image}
+                        />
+                    </li>
+            );
+        })}
+    </ul>
+</div>
+
+<style>
+    .articles-container {
+        ul {
+            display: flex;
+            flex-direction: row;
+            margin: 0;
+            padding: 0;
+            list-style-type: none;
+        }
+    }
+</style>
